@@ -95,7 +95,7 @@
     "epochs_run": 100,
     "best_epoch": 86,
     "early_stopped": false,
-    "time_seconds": 5.0614315420389175,
+    "time_seconds": 7.006920333020389,
     "initial_lr": 0.001,
     "final_lr": 0.001,
     "lr_changes": [],
@@ -608,9 +608,9 @@
     "The seed is reset to 42 before each configuration is built.",
     "The best configuration is chosen by validation accuracy only (tie-break: lower final validation loss); the test set is not used for the choice.",
     "Train, validation and test accuracy in the table are measured with the final weights using model.evaluate (dropout off).",
-    "The validation and test sets have only 114 and 114 rows, so one sample changes accuracy by about 0.009.",
+    "The validation set has 114 rows and the test set 114, so one sample changes accuracy by about 0.009.",
     "Positive class for precision, recall and F1 is benign (label 1).",
-    "Total fit time over all configurations: 94.3 s."
+    "Total fit time over all configurations: 159.8 s."
   ],
   "extra": {
     "verdict_rule": "Underfit if final train accuracy < 0.97. Otherwise overfit if the final validation loss is more than 0.03 above its minimum, or if the final train accuracy minus validation accuracy is more than 0.03. Otherwise good fit. Accuracies use the final weights with dropout off.",
@@ -654,7 +654,7 @@
         "min_val_loss_epoch": 23,
         "val_loss_rise": 0.038960352540016174,
         "train_val_acc_gap": 0.043859660625457764,
-        "fit_seconds": 4.57857937499648,
+        "fit_seconds": 10.280903042003047,
         "verdict": "overfit",
         "history": {
           "accuracy": [
@@ -1092,7 +1092,7 @@
         "min_val_loss_epoch": 20,
         "val_loss_rise": 0.0,
         "train_val_acc_gap": 0.060734689235687256,
-        "fit_seconds": 1.2959689580020495,
+        "fit_seconds": 3.8638970000320114,
         "verdict": "underfit",
         "history": {
           "accuracy": [
@@ -1213,7 +1213,7 @@
         "min_val_loss_epoch": 5,
         "val_loss_rise": 0.03254001587629318,
         "train_val_acc_gap": 0.026315808296203613,
-        "fit_seconds": 4.748300333041698,
+        "fit_seconds": 14.039283416990656,
         "verdict": "overfit",
         "history": {
           "accuracy": [
@@ -1652,7 +1652,7 @@
         "min_val_loss_epoch": 5,
         "val_loss_rise": 0.15617334842681885,
         "train_val_acc_gap": 0.01754385232925415,
-        "fit_seconds": 35.228601083974354,
+        "fit_seconds": 39.895783165993635,
         "verdict": "overfit",
         "history": {
           "accuracy": [
@@ -2891,7 +2891,7 @@
         "min_val_loss_epoch": 2,
         "val_loss_rise": 8.900669731199741,
         "train_val_acc_gap": 0.026315808296203613,
-        "fit_seconds": 31.52199729095446,
+        "fit_seconds": 54.19645175000187,
         "verdict": "overfit",
         "history": {
           "accuracy": [
@@ -4130,7 +4130,7 @@
         "min_val_loss_epoch": 5,
         "val_loss_rise": 0.18216323852539062,
         "train_val_acc_gap": 0.026315808296203613,
-        "fit_seconds": 4.1276525420253165,
+        "fit_seconds": 10.029448208049871,
         "verdict": "overfit",
         "history": {
           "accuracy": [
@@ -4569,7 +4569,7 @@
         "min_val_loss_epoch": 100,
         "val_loss_rise": 0.0,
         "train_val_acc_gap": 0.017518162727355957,
-        "fit_seconds": 3.1228630000259727,
+        "fit_seconds": 9.242241750005633,
         "verdict": "good fit",
         "history": {
           "accuracy": [
@@ -5008,7 +5008,7 @@
         "min_val_loss_epoch": 5,
         "val_loss_rise": 0.0,
         "train_val_acc_gap": -0.00012862682342529297,
-        "fit_seconds": 0.7772522500017658,
+        "fit_seconds": 1.5501703749760054,
         "verdict": "underfit",
         "history": {
           "accuracy": [
@@ -5066,7 +5066,7 @@
         "min_val_loss_epoch": 76,
         "val_loss_rise": 0.000989660620689392,
         "train_val_acc_gap": 0.01754385232925415,
-        "fit_seconds": 3.8329099160037003,
+        "fit_seconds": 9.700215417018626,
         "verdict": "good fit",
         "history": {
           "accuracy": [
@@ -5505,7 +5505,7 @@
         "min_val_loss_epoch": 86,
         "val_loss_rise": 0.002915259450674057,
         "train_val_acc_gap": 0.005839407444000244,
-        "fit_seconds": 5.0614315420389175,
+        "fit_seconds": 7.006920333020389,
         "verdict": "good fit",
         "history": {
           "accuracy": [
@@ -5948,7 +5948,7 @@
       "C9",
       "C10"
     ],
-    "total_fit_seconds": 94.29555629106471,
-    "notebook_run_seconds": 100.50856820802437
+    "total_fit_seconds": 159.80531445809174,
+    "notebook_run_seconds": 168.3616627919837
   }
 }

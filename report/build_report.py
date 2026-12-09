@@ -399,6 +399,11 @@ def metric_value_text(metric, v):
     return fmt(metric, v)
 
 
+def metric_name(sanity):
+    """Readable metric name for prose, e.g. 'test accuracy of best config' -> 'test accuracy'."""
+    return str(sanity.get("metric", "")).replace(" of best config", "").strip()
+
+
 def target_kind(sanity):
     """Pick a formatter key from the sanity target's metric description."""
     m = str(sanity.get("metric", "")).lower().replace("r^2", "r2").replace("r\u00b2", "r2")
@@ -409,11 +414,14 @@ def target_kind(sanity):
     return m
 
 
-def lr_sentence(tr):
+def lr_sentence(tr, hp=None):
     changes = tr.get("lr_changes") or []
     init = tr.get("initial_lr")
     if init is None:
         return None
+    if hp is not None and hp.get("reduce_lr") is None and not changes:
+        return (f"No learning-rate schedule was used, so the learning rate stayed at "
+                f"{init:g} for the whole run.")
     if not changes:
         return (f"The learning rate stayed at {init:g} for the whole run, so "
                 f"ReduceLROnPlateau never lowered it.")
@@ -740,7 +748,7 @@ def how_section(m):
     else:
         items.append("Early stopping did not fire, so training ran for all epochs. The "
                      "weights from the best epoch were restored.")
-    ls = lr_sentence(tr)
+    ls = lr_sentence(tr, hp)
     if ls:
         items.append(ls)
     if tr.get("time_seconds") is not None:
@@ -749,8 +757,17 @@ def how_section(m):
     if s and s.get("value") is not None:
         tk = target_kind(s)
         items.append(f"The trained model was tested once on the test set and got a "
-                     f"{s.get('metric')} of {fmt(tk, s['value'])}.")
+                     f"{metric_name(s)} of {fmt(tk, s['value'])}.")
     return [Paragraph("How the result came", H2), numbered(items)]
+
+
+def chosen_config(m):
+    """The Exp 5 style run matching hyperparameters.config, if there is one."""
+    name = (m.get("hyperparameters") or {}).get("config")
+    for c in ((m.get("extra") or {}).get("configs") or []):
+        if name is not None and c.get("config") == name:
+            return c
+    return None
 
 
 def observations(m):
@@ -771,12 +788,19 @@ def observations(m):
         fit_gap = 0.0
         if metric and h.get(metric) and h.get("val_" + metric):
             tv, vv = h[metric][gi], h["val_" + metric][gi]
+            evaluated = False
+            if not use_es and metric == "accuracy":
+                cfg = chosen_config(m)
+                if cfg and cfg.get("train_acc") is not None and cfg.get("val_acc") is not None:
+                    tv, vv, evaluated = cfg["train_acc"], cfg["val_acc"], True
             if higher_is_better(metric):
                 gap = (tv - vv) * 100
                 size = ("small" if abs(gap) < 2 else "moderate" if abs(gap) < 5
                         else "large")
                 s = (f"At {where}, training {lname(metric)} was "
-                     f"{pct(tv)} and validation {lname(metric)} was {pct(vv)}. ")
+                     f"{pct(tv)} and validation {lname(metric)} was {pct(vv)}"
+                     + (" (both measured with the final weights and dropout off)"
+                        if evaluated else "") + ". ")
                 if abs(gap) < 0.005:
                     s += "The two are equal, so there is no gap."
                 elif gap < 0:
@@ -899,7 +923,7 @@ def conclusion(m):
     parts = []
     if s and s.get("value") is not None:
         parts.append(f"On the held-out test set the trained network reached a "
-                     f"{s.get('metric')} of {fmt(tk, s['value'])}.")
+                     f"{metric_name(s)} of {fmt(tk, s['value'])}.")
         if s.get("target") is not None:
             if s.get("met_target"):
                 parts.append(f"This meets the target of {fmt(tk, s['target'])}, so the "
@@ -1051,7 +1075,7 @@ def build(root, repo_url, out_path):
     idx = [["Exp", "Title", "Test result"]]
     for n, d, m in exps:
         s = m.get("sanity_target") or {}
-        res = f"{s.get('metric')}: {fmt(target_kind(s), s.get('value'))}" if s else "-"
+        res = f"{metric_name(s)}: {fmt(target_kind(s), s.get('value'))}" if s else "-"
         idx.append([str(n), m.get("title", d.name), res])
     story.append(table(idx, [0.4, 3, 2]))
     story.append(Spacer(1, 10))

@@ -82,7 +82,8 @@
     "max_epochs": 30,
     "early_stopping": {
       "monitor": "val_loss",
-      "patience": 4
+      "patience": 4,
+      "restore_best_weights": true
     },
     "reduce_lr": {
       "monitor": "val_loss",
@@ -115,7 +116,7 @@
     "epochs_run": 10,
     "best_epoch": 6,
     "early_stopped": true,
-    "time_seconds": 31.008160458004568,
+    "time_seconds": 21.562656000023708,
     "initial_lr": 0.0010000000474974513,
     "final_lr": 0.0005000000237487257,
     "lr_changes": [
@@ -484,6 +485,6 @@
         "cleaned": "free entry in numtoken a wkly comp to win fa cup final tkts numtoken st may numtoken text fa to numtoken to receive entry question std txt rate t c s apply numtoken over numtoken s"
       }
     ],
-    "notebook_run_seconds": 38.155461916001514
+    "notebook_run_seconds": 27.643541416036896
   }
 }

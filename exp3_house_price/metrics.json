@@ -185,37 +185,37 @@
     "epochs_run": 70,
     "best_epoch": 55,
     "early_stopped": true,
-    "time_seconds": 56.29957937495783,
-    "initial_lr": 0.001,
-    "final_lr": 1e-05,
+    "time_seconds": 43.09879762498895,
+    "initial_lr": 0.0010000000474974513,
+    "final_lr": 9.999999747378752e-06,
     "lr_changes": [
       {
         "epoch": 28,
-        "lr": 0.0005
+        "lr": 0.0005000000237487257
       },
       {
         "epoch": 33,
-        "lr": 0.00025
+        "lr": 0.0002500000118743628
       },
       {
         "epoch": 40,
-        "lr": 0.000125
+        "lr": 0.0001250000059371814
       },
       {
         "epoch": 49,
-        "lr": 6.25e-05
+        "lr": 6.25000029685907e-05
       },
       {
         "epoch": 55,
-        "lr": 3.13e-05
+        "lr": 3.125000148429535e-05
       },
       {
         "epoch": 61,
-        "lr": 1.56e-05
+        "lr": 1.5625000742147677e-05
       },
       {
         "epoch": 66,
-        "lr": 1e-05
+        "lr": 9.999999747378752e-06
       }
     ],
     "best_val_loss": 0.27718961238861084,
@@ -654,10 +654,10 @@
   ],
   "notes": [
     "Target is the median house value per district in units of $100,000.",
-    "The target is capped at 5.00001 ($500,001); 992 of 20640 rows sit at or above 5.0, so the model cannot learn prices above that level.",
+    "The target is capped at 5.00001 ($500,001); 992 of 20,640 rows sit at or above 5.0, so the model cannot learn prices above that level.",
     "The scaler was fitted on the training set only, to avoid leakage.",
     "The test set was evaluated once, after training finished.",
-    "The model cuts test RMSE from 1.150 (mean baseline) to 0.482 ($100,000s).",
+    "The model cuts test RMSE from 1.1499 (mean baseline) to 0.4815 ($100,000s).",
     "Training ran on CPU with 2 threads while other jobs shared the machine."
   ],
   "extra": {
@@ -755,6 +755,6 @@
     ],
     "residual_mean": -0.0035342886112630367,
     "residual_std": 0.4815368354320526,
-    "notebook_run_seconds_before_save": 59.80426325002918
+    "notebook_run_seconds_before_save": 46.2922477920074
   }
 }
