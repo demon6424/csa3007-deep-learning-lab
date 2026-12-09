@@ -1,0 +1,489 @@
+{
+  "experiment": 2,
+  "title": "SMS spam detection with a dense neural network",
+  "aim": "Classify SMS messages as ham or spam with a feed-forward neural network on TF-IDF word features, using class weights for the smaller spam class.",
+  "notebook": "exp2_sms_spam.ipynb",
+  "dataset": {
+    "name": "SMS Spam Collection",
+    "source": "UCI Machine Learning Repository (Almeida and Hidalgo, 2011)",
+    "n_total": 5574,
+    "n_train": 3790,
+    "n_val": 669,
+    "n_test": 1115,
+    "n_features": 10000,
+    "n_classes": 2,
+    "class_names": [
+      "ham",
+      "spam"
+    ],
+    "class_counts": {
+      "ham": 4827,
+      "spam": 747
+    },
+    "description": "English SMS messages, each labelled ham (normal) or spam."
+  },
+  "model": {
+    "total_params": 2593281,
+    "trainable_params": 2593281,
+    "non_trainable_params": 0,
+    "layers": [
+      {
+        "name": "tfidf_input",
+        "type": "InputLayer",
+        "units": 10000,
+        "activation": "-",
+        "params": 0,
+        "notes": "TF-IDF vector"
+      },
+      {
+        "name": "dense_1",
+        "type": "Dense",
+        "units": 256,
+        "params": 2560256,
+        "activation": "relu"
+      },
+      {
+        "name": "dropout_1",
+        "type": "Dropout",
+        "units": 256,
+        "params": 0,
+        "activation": "none",
+        "notes": "dropout rate 0.5"
+      },
+      {
+        "name": "dense_2",
+        "type": "Dense",
+        "units": 128,
+        "params": 32896,
+        "activation": "relu"
+      },
+      {
+        "name": "dropout_2",
+        "type": "Dropout",
+        "units": 128,
+        "params": 0,
+        "activation": "none",
+        "notes": "dropout rate 0.4"
+      },
+      {
+        "name": "spam_prob",
+        "type": "Dense",
+        "units": 1,
+        "params": 129,
+        "activation": "sigmoid"
+      }
+    ]
+  },
+  "hyperparameters": {
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "loss": "binary_crossentropy",
+    "batch_size": 64,
+    "max_epochs": 30,
+    "early_stopping": {
+      "monitor": "val_loss",
+      "patience": 4
+    },
+    "reduce_lr": {
+      "monitor": "val_loss",
+      "factor": 0.5,
+      "patience": 2,
+      "min_lr": 1e-05
+    },
+    "validation": "Stratified 15% of the 80% training part (random_state=42); test is a stratified 20% split.",
+    "dropout": [
+      0.5,
+      0.4
+    ],
+    "class_weight": {
+      "0": 0.5773918342474101,
+      "1": 3.7303149606299213
+    },
+    "decision_threshold": 0.5,
+    "tfidf": {
+      "analyzer": "word",
+      "ngram_range": [
+        1,
+        2
+      ],
+      "max_features": 10000,
+      "sublinear_tf": true,
+      "fitted_on": "training part only"
+    }
+  },
+  "training": {
+    "epochs_run": 10,
+    "best_epoch": 6,
+    "early_stopped": true,
+    "time_seconds": 31.008160458004568,
+    "initial_lr": 0.0010000000474974513,
+    "final_lr": 0.0005000000237487257,
+    "lr_changes": [
+      {
+        "epoch": 9,
+        "lr": 0.0005000000237487257
+      }
+    ],
+    "best_val_loss": 0.04308677464723587,
+    "best_val_metric": 0.9850522875785828,
+    "final_train_loss": 0.0015018300618976355,
+    "final_val_loss": 0.04394173622131348,
+    "history": {
+      "accuracy": [
+        0.932981550693512,
+        0.9865435361862183,
+        0.9934036731719971,
+        0.9976253509521484,
+        0.9986807107925415,
+        0.9994723200798035,
+        0.9994723200798035,
+        0.9994723200798035,
+        0.9994723200798035,
+        0.9994723200798035
+      ],
+      "auc": [
+        0.9291728138923645,
+        0.9957654476165771,
+        0.9994491338729858,
+        0.9999340772628784,
+        0.9996635913848877,
+        0.9999628067016602,
+        0.9999849796295166,
+        0.9998393058776855,
+        0.9999909996986389,
+        0.9999994039535522
+      ],
+      "loss": [
+        0.4974098205566406,
+        0.07460248470306396,
+        0.025804996490478516,
+        0.008787741884589195,
+        0.005628017242997885,
+        0.003350930754095316,
+        0.002676384523510933,
+        0.002267120173200965,
+        0.002152440370991826,
+        0.0015018300618976355
+      ],
+      "precision": [
+        0.845108687877655,
+        0.9319470524787903,
+        0.9635316729545593,
+        0.9825918674468994,
+        0.9902533888816833,
+        0.9960784316062927,
+        0.9960784316062927,
+        0.9960784316062927,
+        0.9960784316062927,
+        0.9960784316062927
+      ],
+      "recall": [
+        0.6122047305107117,
+        0.9704724550247192,
+        0.9881889820098877,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "val_accuracy": [
+        0.9671151041984558,
+        0.974588930606842,
+        0.9835575222969055,
+        0.9850522875785828,
+        0.9835575222969055,
+        0.9850522875785828,
+        0.9850522875785828,
+        0.9865471124649048,
+        0.9865471124649048,
+        0.9865471124649048
+      ],
+      "val_auc": [
+        0.9933313727378845,
+        0.9946554899215698,
+        0.9964402318000793,
+        0.992803692817688,
+        0.9926596879959106,
+        0.9928516149520874,
+        0.9876798987388611,
+        0.987747073173523,
+        0.9876894950866699,
+        0.9876798987388611
+      ],
+      "val_loss": [
+        0.13673825562000275,
+        0.06997508555650711,
+        0.05680646374821663,
+        0.04448891058564186,
+        0.04439574107527733,
+        0.04308677464723587,
+        0.043801113963127136,
+        0.04347241669893265,
+        0.0440012589097023,
+        0.04394173622131348
+      ],
+      "val_precision": [
+        0.8148148059844971,
+        0.8543689250946045,
+        0.907216489315033,
+        0.9255319237709045,
+        0.9157894849777222,
+        0.9347826242446899,
+        0.9347826242446899,
+        0.9450549483299255,
+        0.9450549483299255,
+        0.9450549483299255
+      ],
+      "val_recall": [
+        0.9777777791023254,
+        0.9777777791023254,
+        0.9777777791023254,
+        0.9666666388511658,
+        0.9666666388511658,
+        0.9555555582046509,
+        0.9555555582046509,
+        0.9555555582046509,
+        0.9555555582046509,
+        0.9555555582046509
+      ],
+      "learning_rate": [
+        0.0010000000474974513,
+        0.0010000000474974513,
+        0.0010000000474974513,
+        0.0010000000474974513,
+        0.0010000000474974513,
+        0.0010000000474974513,
+        0.0010000000474974513,
+        0.0010000000474974513,
+        0.0005000000237487257,
+        0.0005000000237487257
+      ]
+    }
+  },
+  "test_metrics": {
+    "accuracy": 0.9901345291479821,
+    "loss": 0.04998944699764252,
+    "precision_spam": 0.9791666666666666,
+    "recall_spam": 0.9463087248322147,
+    "f1_spam": 0.962457337883959,
+    "precision_macro": 0.9854638688637143,
+    "recall_macro": 0.9716015673850515,
+    "f1_macro": 0.9783892265052216,
+    "auc": 0.9916767407283894,
+    "threshold": 0.5,
+    "confusion_matrix": {
+      "tn": 963,
+      "fp": 3,
+      "fn": 8,
+      "tp": 141
+    }
+  },
+  "baseline": {
+    "majority_class_accuracy": 0.8663677130044843,
+    "note": "Always predicting ham on the test set."
+  },
+  "sanity_target": {
+    "metric": "test accuracy",
+    "target": 0.98,
+    "hard_floor": 0.95,
+    "value": 0.9901345291479821,
+    "met_target": true,
+    "met_floor": true
+  },
+  "screenshots": [
+    {
+      "file": "screenshots/class_balance.png",
+      "caption": "Class balance of the SMS Spam Collection (5,574 messages)."
+    },
+    {
+      "file": "screenshots/preprocessing_examples.png",
+      "caption": "Five messages before and after text cleaning."
+    },
+    {
+      "file": "screenshots/model_summary.png",
+      "caption": "Keras summary of the dense spam classifier."
+    },
+    {
+      "file": "screenshots/training_log.png",
+      "caption": "Per-epoch training log with learning rate."
+    },
+    {
+      "file": "screenshots/curves.png",
+      "caption": "Training and validation loss and accuracy per epoch."
+    },
+    {
+      "file": "screenshots/confusion_matrix.png",
+      "caption": "Confusion matrix on the test set (threshold 0.5)."
+    },
+    {
+      "file": "screenshots/roc_curve.png",
+      "caption": "ROC curve on the test set with AUC."
+    },
+    {
+      "file": "screenshots/final_metrics.png",
+      "caption": "Final test metrics: accuracy, precision, recall, F1, AUC."
+    },
+    {
+      "file": "screenshots/sample_predictions.png",
+      "caption": "Ten test messages with true and predicted labels."
+    }
+  ],
+  "notes": [
+    "Spam is about 13.4% of the messages, so class weights were used in training.",
+    "The TF-IDF vectorizer was fitted on the training part only.",
+    "A message is labelled spam when its predicted probability is at least 0.5.",
+    "Validation data is a stratified 15% of the training part, used for early stopping and learning-rate reduction; the test set was evaluated once.",
+    "Training used 2 CPU threads with fixed seeds (random_state=42)."
+  ],
+  "extra": {
+    "vocabulary_size": 10000,
+    "class_weight": {
+      "0": 0.5773918342474101,
+      "1": 3.7303149606299213
+    },
+    "tfidf_settings": {
+      "analyzer": "word",
+      "ngram_range": [
+        1,
+        2
+      ],
+      "max_features": 10000,
+      "sublinear_tf": true
+    },
+    "per_class_report": {
+      "ham": {
+        "precision": 0.9917610710607621,
+        "recall": 0.9968944099378882,
+        "f1-score": 0.9943211151264842,
+        "support": 966.0
+      },
+      "spam": {
+        "precision": 0.9791666666666666,
+        "recall": 0.9463087248322147,
+        "f1-score": 0.962457337883959,
+        "support": 149.0
+      },
+      "macro avg": {
+        "precision": 0.9854638688637143,
+        "recall": 0.9716015673850515,
+        "f1-score": 0.9783892265052216,
+        "support": 1115.0
+      },
+      "weighted avg": {
+        "precision": 0.9900780519982326,
+        "recall": 0.9901345291479821,
+        "f1-score": 0.99006308570125,
+        "support": 1115.0
+      }
+    },
+    "n_test_errors": 11,
+    "sample_predictions": [
+      {
+        "text": "Pls pls find out from aunt nike.",
+        "true": "ham",
+        "predicted": "spam",
+        "spam_probability": 0.734566867351532,
+        "correct": false
+      },
+      {
+        "text": "Hi ya babe x u 4goten bout me?' scammers getting smart..Though this is a regular vodafone no, if you respond you get further prem rate msg/subscription. Other nos used also. Beware!",
+        "true": "spam",
+        "predicted": "ham",
+        "spam_probability": 0.0001998184307012707,
+        "correct": false
+      },
+      {
+        "text": "ROMCAPspam Everyone around should be responding well to your presence since you are so warm and outgoing. You are bringing in a real breath of sunshine.",
+        "true": "spam",
+        "predicted": "ham",
+        "spam_probability": 0.004332695156335831,
+        "correct": false
+      },
+      {
+        "text": "Sorry I missed your call let's talk when you have the time. I'm on 07090201529",
+        "true": "spam",
+        "predicted": "ham",
+        "spam_probability": 0.00021096972341183573,
+        "correct": false
+      },
+      {
+        "text": "4mths half price Orange line rental & latest camera phones 4 FREE. Had your phone 11mths ? Call MobilesDirect free on 08000938767 to update now! or2stoptxt",
+        "true": "spam",
+        "predicted": "spam",
+        "spam_probability": 0.9998982548713684,
+        "correct": true
+      },
+      {
+        "text": "From next month get upto 50% More Calls 4 Ur standard network charge 2 activate Call 9061100010 C Wire3.net 1st4Terms PoBox84 M26 3UZ Cost \u00a31.50 min MobcudB more",
+        "true": "spam",
+        "predicted": "spam",
+        "spam_probability": 0.999941885471344,
+        "correct": true
+      },
+      {
+        "text": "Hi. Customer Loyalty Offer:The NEW Nokia6650 Mobile from ONLY \u00a310 at TXTAUCTION! Txt word: START to No: 81151 & get yours Now! 4T&Ctxt TC 150p/MTmsg",
+        "true": "spam",
+        "predicted": "spam",
+        "spam_probability": 0.9997038245201111,
+        "correct": true
+      },
+      {
+        "text": "Do you work all this week ?",
+        "true": "ham",
+        "predicted": "ham",
+        "spam_probability": 0.12572863698005676,
+        "correct": true
+      },
+      {
+        "text": "(That said can you text him one more time?)",
+        "true": "ham",
+        "predicted": "ham",
+        "spam_probability": 5.14147941430565e-05,
+        "correct": true
+      },
+      {
+        "text": "2 laptop... I noe infra but too slow lar... I wan fast one",
+        "true": "ham",
+        "predicted": "ham",
+        "spam_probability": 4.211739724269137e-05,
+        "correct": true
+      }
+    ],
+    "preprocessing_examples": [
+      {
+        "index": 0,
+        "label": "ham",
+        "original": "Go until jurong point, crazy.. Available only in bugis n great world la e buffet... Cine there got amore wat...",
+        "cleaned": "go until jurong point crazy available only in bugis n great world la e buffet cine there got amore wat"
+      },
+      {
+        "index": 12,
+        "label": "spam",
+        "original": "URGENT! You have won a 1 week FREE membership in our \u00a3100,000 Prize Jackpot! Txt the word: CLAIM to No: 81010 T&C www.dbuk.net LCCLTD POBOX 4403LDNW1A7RW18",
+        "cleaned": "urgent you have won a numtoken week free membership in our currencytoken prize jackpot txt the word claim to no numtoken t c urltoken lccltd pobox numtoken ldnw numtoken a numtoken rw numtoken"
+      },
+      {
+        "index": 5,
+        "label": "spam",
+        "original": "FreeMsg Hey there darling it's been 3 week's now and no word back! I'd like some fun you up for it still? Tb ok! XxX std chgs to send, \u00a31.50 to rcv",
+        "cleaned": "freemsg hey there darling it s been numtoken week s now and no word back i d like some fun you up for it still tb ok xxx std chgs to send currencytoken to rcv"
+      },
+      {
+        "index": 60,
+        "label": "ham",
+        "original": "Your gonna have to pick up a $1 burger for yourself on your way home. I can't even move. Pain is killing me.",
+        "cleaned": "your gonna have to pick up a currencytoken burger for yourself on your way home i can t even move pain is killing me"
+      },
+      {
+        "index": 2,
+        "label": "spam",
+        "original": "Free entry in 2 a wkly comp to win FA Cup final tkts 21st May 2005. Text FA to 87121 to receive entry question(std txt rate)T&C's apply 08452810075over18's",
+        "cleaned": "free entry in numtoken a wkly comp to win fa cup final tkts numtoken st may numtoken text fa to numtoken to receive entry question std txt rate t c s apply numtoken over numtoken s"
+      }
+    ],
+    "notebook_run_seconds": 38.155461916001514
+  }
+}
