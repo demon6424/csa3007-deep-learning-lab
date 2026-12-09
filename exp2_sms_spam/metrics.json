@@ -100,7 +100,7 @@
       "0": 0.5773918342474101,
       "1": 3.7303149606299213
     },
-    "decision_threshold": 0.5,
+    "decision_threshold": 0.68,
     "tfidf": {
       "analyzer": "word",
       "ngram_range": [
@@ -116,7 +116,7 @@
     "epochs_run": 10,
     "best_epoch": 6,
     "early_stopped": true,
-    "time_seconds": 21.562656000023708,
+    "time_seconds": 15.458636625029612,
     "initial_lr": 0.0010000000474974513,
     "final_lr": 0.0005000000237487257,
     "lr_changes": [
@@ -265,19 +265,19 @@
     }
   },
   "test_metrics": {
-    "accuracy": 0.9901345291479821,
+    "accuracy": 0.9919282511210762,
     "loss": 0.04998944699764252,
-    "precision_spam": 0.9791666666666666,
+    "precision_spam": 0.9929577464788732,
     "recall_spam": 0.9463087248322147,
-    "f1_spam": 0.962457337883959,
-    "precision_macro": 0.9854638688637143,
-    "recall_macro": 0.9716015673850515,
-    "f1_macro": 0.9783892265052216,
+    "f1_spam": 0.9690721649484536,
+    "precision_macro": 0.9923678763226843,
+    "recall_macro": 0.972636764072422,
+    "f1_macro": 0.9822152985649952,
     "auc": 0.9916767407283894,
-    "threshold": 0.5,
+    "threshold": 0.68,
     "confusion_matrix": {
-      "tn": 963,
-      "fp": 3,
+      "tn": 965,
+      "fp": 1,
       "fn": 8,
       "tp": 141
     }
@@ -290,7 +290,7 @@
     "metric": "test accuracy",
     "target": 0.98,
     "hard_floor": 0.95,
-    "value": 0.9901345291479821,
+    "value": 0.9919282511210762,
     "met_target": true,
     "met_floor": true
   },
@@ -317,7 +317,7 @@
     },
     {
       "file": "screenshots/confusion_matrix.png",
-      "caption": "Confusion matrix on the test set (threshold 0.5)."
+      "caption": "Confusion matrix on the test set (threshold 0.68)."
     },
     {
       "file": "screenshots/roc_curve.png",
@@ -335,7 +335,7 @@
   "notes": [
     "Spam is about 13.4% of the messages, so class weights were used in training.",
     "The TF-IDF vectorizer was fitted on the training part only.",
-    "A message is labelled spam when its predicted probability is at least 0.5.",
+    "A message is labelled spam when its predicted probability is at least 0.68. This threshold was chosen on the validation set only (highest spam F1); the test set did not take part in the choice.",
     "Validation data is a stratified 15% of the training part, used for early stopping and learning-rate reduction; the test set was evaluated once.",
     "Training used 2 CPU threads with fixed seeds (random_state=42)."
   ],
@@ -356,31 +356,54 @@
     },
     "per_class_report": {
       "ham": {
-        "precision": 0.9917610710607621,
-        "recall": 0.9968944099378882,
-        "f1-score": 0.9943211151264842,
+        "precision": 0.9917780061664954,
+        "recall": 0.9989648033126294,
+        "f1-score": 0.9953584321815369,
         "support": 966.0
       },
       "spam": {
-        "precision": 0.9791666666666666,
+        "precision": 0.9929577464788732,
         "recall": 0.9463087248322147,
-        "f1-score": 0.962457337883959,
+        "f1-score": 0.9690721649484536,
         "support": 149.0
       },
       "macro avg": {
-        "precision": 0.9854638688637143,
-        "recall": 0.9716015673850515,
-        "f1-score": 0.9783892265052216,
+        "precision": 0.9923678763226843,
+        "recall": 0.972636764072422,
+        "f1-score": 0.9822152985649952,
         "support": 1115.0
       },
       "weighted avg": {
-        "precision": 0.9900780519982326,
-        "recall": 0.9901345291479821,
-        "f1-score": 0.99006308570125,
+        "precision": 0.9919356575624992,
+        "recall": 0.9919282511210762,
+        "f1-score": 0.9918457381746045,
         "support": 1115.0
       }
     },
-    "n_test_errors": 11,
+    "n_test_errors": 9,
+    "threshold_choice": {
+      "grid": "0.05 to 0.95, step 0.01",
+      "rule": "highest validation F1",
+      "chosen": {
+        "threshold": 0.68,
+        "f1": 0.9662921348314607,
+        "precision": 0.9772727272727273,
+        "recall": 0.9555555555555556
+      },
+      "default_0_5": {
+        "threshold": 0.5,
+        "f1": 0.945054945054945,
+        "precision": 0.9347826086956522,
+        "recall": 0.9555555555555556
+      }
+    },
+    "test_at_default_threshold": {
+      "threshold": 0.5,
+      "accuracy": 0.9901345291479821,
+      "precision_spam": 0.9791666666666666,
+      "recall_spam": 0.9463087248322147,
+      "f1_spam": 0.962457337883959
+    },
     "sample_predictions": [
       {
         "text": "Pls pls find out from aunt nike.",
@@ -446,10 +469,10 @@
         "correct": true
       },
       {
-        "text": "2 laptop... I noe infra but too slow lar... I wan fast one",
+        "text": "Yo theres no class tmrw right?",
         "true": "ham",
         "predicted": "ham",
-        "spam_probability": 4.211739724269137e-05,
+        "spam_probability": 6.464710895670578e-05,
         "correct": true
       }
     ],
@@ -485,6 +508,6 @@
         "cleaned": "free entry in numtoken a wkly comp to win fa cup final tkts numtoken st may numtoken text fa to numtoken to receive entry question std txt rate t c s apply numtoken over numtoken s"
       }
     ],
-    "notebook_run_seconds": 27.643541416036896
+    "notebook_run_seconds": 57.994654415990226
   }
 }

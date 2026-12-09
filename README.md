@@ -13,12 +13,12 @@ The full lab record is [report/CSA3007_Lab_Record.pdf](report/CSA3007_Lab_Record
 | Exp | Folder | Task and dataset | Parameters | Test result |
 |---|---|---|---|---|
 | 1 | `exp1_mnist_digits` | Digit recognition, MNIST | 570,506 | Accuracy 98.42% |
-| 2 | `exp2_sms_spam` | Spam detection, SMS Spam Collection (TF-IDF) | 2,593,281 | Accuracy 99.01%, spam precision 97.92%, spam recall 94.63%, AUC 0.9917 |
+| 2 | `exp2_sms_spam` | Spam detection, SMS Spam Collection (TF-IDF) | 2,593,281 | Accuracy 99.19%, spam precision 99.30%, spam recall 94.63%, AUC 0.9917 (threshold 0.68, chosen on validation) |
 | 3 | `exp3_house_price` | House price regression, California Housing | 43,521 | MAE $32,769, RMSE $48,155, R² 0.8246 |
 | 4 | `exp4_iris_flowers` | Flower classification, Iris (30 test samples) | 2,499 | Accuracy 93.33% (28 of 30) |
 | 5 | `exp5_hyperparameters` | Hidden layer and hyperparameter study, Breast Cancer Wisconsin | 2,081 (best) | Best config C10: accuracy 97.37% |
 
-Exp 5 verdicts: overfit C1, C3, C4, C5, C6; underfit C2, C8; good fit C7, C9, C10.
+Exp 5 verdicts: overfit C1, C3, C4, C5, C6; underfit C2, C8; good fit C7, C9, C10, C11. C11 (the baseline plus dropout 0.5) shows dropout turning the overfit baseline into a good fit.
 
 ## How to run
 
