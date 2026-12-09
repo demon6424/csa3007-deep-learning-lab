@@ -1,0 +1,592 @@
+{
+  "experiment": 1,
+  "title": "Handwritten digit recognition (MNIST)",
+  "aim": "Build a multilayer perceptron that recognises handwritten digits 0 to 9 from 28 x 28 MNIST images, and show one step of backpropagation.",
+  "notebook": "exp1_mnist.ipynb",
+  "dataset": {
+    "name": "MNIST",
+    "source": "Keras MNIST file mnist.npz (local copy)",
+    "n_total": 70000,
+    "n_train": 50000,
+    "n_val": 10000,
+    "n_test": 10000,
+    "n_features": 784,
+    "n_classes": 10,
+    "class_names": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "class_counts": {
+      "0": 5923,
+      "1": 6742,
+      "2": 5958,
+      "3": 6131,
+      "4": 5842,
+      "5": 5421,
+      "6": 5918,
+      "7": 6265,
+      "8": 5851,
+      "9": 5949
+    },
+    "description": "Grayscale 28 x 28 images of handwritten digits 0 to 9."
+  },
+  "model": {
+    "total_params": 570506,
+    "trainable_params": 568970,
+    "non_trainable_params": 1536,
+    "layers": [
+      {
+        "name": "input_pixels",
+        "type": "InputLayer",
+        "units": 784,
+        "activation": "none",
+        "params": 0,
+        "notes": "flattened 28 x 28 image"
+      },
+      {
+        "name": "hidden_1",
+        "type": "Dense",
+        "units": 512,
+        "activation": "relu",
+        "params": 401920,
+        "notes": ""
+      },
+      {
+        "name": "bn_1",
+        "type": "BatchNormalization",
+        "units": 512,
+        "activation": "none",
+        "params": 2048,
+        "notes": "2 of 4 parameters per unit are non-trainable"
+      },
+      {
+        "name": "dropout_1",
+        "type": "Dropout",
+        "units": 512,
+        "activation": "none",
+        "params": 0,
+        "notes": "dropout rate 0.3"
+      },
+      {
+        "name": "hidden_2",
+        "type": "Dense",
+        "units": 256,
+        "activation": "relu",
+        "params": 131328,
+        "notes": ""
+      },
+      {
+        "name": "bn_2",
+        "type": "BatchNormalization",
+        "units": 256,
+        "activation": "none",
+        "params": 1024,
+        "notes": "2 of 4 parameters per unit are non-trainable"
+      },
+      {
+        "name": "dropout_2",
+        "type": "Dropout",
+        "units": 256,
+        "activation": "none",
+        "params": 0,
+        "notes": "dropout rate 0.3"
+      },
+      {
+        "name": "hidden_3",
+        "type": "Dense",
+        "units": 128,
+        "activation": "relu",
+        "params": 32896,
+        "notes": ""
+      },
+      {
+        "name": "dropout_3",
+        "type": "Dropout",
+        "units": 128,
+        "activation": "none",
+        "params": 0,
+        "notes": "dropout rate 0.2"
+      },
+      {
+        "name": "output",
+        "type": "Dense",
+        "units": 10,
+        "activation": "softmax",
+        "params": 1290,
+        "notes": ""
+      }
+    ]
+  },
+  "hyperparameters": {
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "loss": "sparse_categorical_crossentropy",
+    "batch_size": 128,
+    "max_epochs": 25,
+    "early_stopping": {
+      "monitor": "val_loss",
+      "patience": 5,
+      "restore_best_weights": true
+    },
+    "reduce_lr": {
+      "monitor": "val_loss",
+      "factor": 0.5,
+      "patience": 2,
+      "min_lr": 1e-05
+    },
+    "validation": "last 10,000 of the 60,000 training images",
+    "dropout": [
+      0.3,
+      0.3,
+      0.2
+    ],
+    "batch_norm": "after hidden layers 1 and 2",
+    "input_scaling": "pixels divided by 255"
+  },
+  "training": {
+    "epochs_run": 16,
+    "best_epoch": 11,
+    "early_stopped": true,
+    "time_seconds": 62.37284233298851,
+    "initial_lr": 0.0010000000474974513,
+    "final_lr": 0.0001250000059371814,
+    "lr_changes": [
+      {
+        "epoch": 10,
+        "lr": 0.0005000000237487257
+      },
+      {
+        "epoch": 14,
+        "lr": 0.0002500000118743628
+      },
+      {
+        "epoch": 16,
+        "lr": 0.0001250000059371814
+      }
+    ],
+    "best_val_loss": 0.06592538952827454,
+    "best_val_metric": 0.9829999804496765,
+    "final_train_loss": 0.01340204942971468,
+    "final_val_loss": 0.06972257792949677,
+    "history": {
+      "loss": [
+        0.33321139216423035,
+        0.15991951525211334,
+        0.11653028428554535,
+        0.093306764960289,
+        0.08053993433713913,
+        0.07177421450614929,
+        0.06338983029127121,
+        0.060112882405519485,
+        0.054615702480077744,
+        0.03968320041894913,
+        0.029773840680718422,
+        0.026631681248545647,
+        0.02652091719210148,
+        0.01815621182322502,
+        0.016489045694470406,
+        0.01340204942971468
+      ],
+      "val_loss": [
+        0.12593694031238556,
+        0.09608136862516403,
+        0.08657680451869965,
+        0.08082811534404755,
+        0.09559433907270432,
+        0.0782795175909996,
+        0.07518751919269562,
+        0.0755355954170227,
+        0.07720101624727249,
+        0.06689219176769257,
+        0.06592538952827454,
+        0.06953199952840805,
+        0.0706351101398468,
+        0.07101724296808243,
+        0.07005225867033005,
+        0.06972257792949677
+      ],
+      "accuracy": [
+        0.8989400267601013,
+        0.9511399865150452,
+        0.9638400077819824,
+        0.9704800248146057,
+        0.9744399785995483,
+        0.9766200184822083,
+        0.9794399738311768,
+        0.9807400107383728,
+        0.9822199940681458,
+        0.9872000217437744,
+        0.990339994430542,
+        0.9906399846076965,
+        0.9916200041770935,
+        0.993939995765686,
+        0.994700014591217,
+        0.9955999851226807
+      ],
+      "val_accuracy": [
+        0.9610999822616577,
+        0.9703999757766724,
+        0.9754999876022339,
+        0.9757000207901001,
+        0.973800003528595,
+        0.9782000184059143,
+        0.9794999957084656,
+        0.9799000024795532,
+        0.9807999730110168,
+        0.9829999804496765,
+        0.9829999804496765,
+        0.9835000038146973,
+        0.983299970626831,
+        0.9836999773979187,
+        0.9836999773979187,
+        0.9850000143051147
+      ],
+      "learning_rate": [
+        0.0010000000474974513,
+        0.0010000000474974513,
+        0.0010000000474974513,
+        0.0010000000474974513,
+        0.0010000000474974513,
+        0.0010000000474974513,
+        0.0010000000474974513,
+        0.0010000000474974513,
+        0.0010000000474974513,
+        0.0005000000237487257,
+        0.0005000000237487257,
+        0.0005000000237487257,
+        0.0005000000237487257,
+        0.0002500000118743628,
+        0.0002500000118743628,
+        0.0001250000059371814
+      ]
+    }
+  },
+  "test_metrics": {
+    "accuracy": 0.9842000007629395,
+    "loss": 0.06081384792923927,
+    "precision": 0.984183405956079,
+    "recall": 0.9839928545953708,
+    "f1": 0.9840781446011393,
+    "n_misclassified": 158,
+    "n_test": 10000
+  },
+  "baseline": null,
+  "sanity_target": {
+    "metric": "test accuracy",
+    "target": 0.983,
+    "hard_floor": 0.97,
+    "value": 0.9842000007629395,
+    "met_target": true,
+    "met_floor": true
+  },
+  "screenshots": [
+    {
+      "file": "screenshots/model_summary.png",
+      "caption": "Keras model summary with output shapes and parameters."
+    },
+    {
+      "file": "screenshots/layer_diagram.png",
+      "caption": "Input, hidden and output layers with their activations."
+    },
+    {
+      "file": "screenshots/backprop_demo.png",
+      "caption": "One manual training step: loss before, gradient norms, loss after."
+    },
+    {
+      "file": "screenshots/training_log.png",
+      "caption": "Training log, one line per epoch."
+    },
+    {
+      "file": "screenshots/curves.png",
+      "caption": "Training and validation loss and accuracy per epoch."
+    },
+    {
+      "file": "screenshots/confusion_matrix.png",
+      "caption": "Confusion matrix on the 10,000 test images."
+    },
+    {
+      "file": "screenshots/test_samples.png",
+      "caption": "First 20 test images with predicted and true labels."
+    },
+    {
+      "file": "screenshots/misclassified.png",
+      "caption": "Examples of misclassified test images."
+    },
+    {
+      "file": "screenshots/final_metrics.png",
+      "caption": "Final test metrics and per-class precision, recall and F1."
+    }
+  ],
+  "notes": [
+    "The test set was used once, after training finished.",
+    "Validation is the last 10,000 training images, not a random split.",
+    "Weights are restored from the epoch with the lowest validation loss.",
+    "The backprop demo used a separate untrained model; the main model was rebuilt with seed 42 afterwards.",
+    "Training ran on 2 CPU threads with deterministic TensorFlow ops."
+  ],
+  "extra": {
+    "per_class": {
+      "0": {
+        "precision": 0.987792472024415,
+        "recall": 0.9908163265306122,
+        "f1": 0.9893020886398369,
+        "support": 980
+      },
+      "1": {
+        "precision": 0.9947043248014121,
+        "recall": 0.9929515418502203,
+        "f1": 0.9938271604938271,
+        "support": 1135
+      },
+      "2": {
+        "precision": 0.9825918762088974,
+        "recall": 0.9844961240310077,
+        "f1": 0.9835430784123911,
+        "support": 1032
+      },
+      "3": {
+        "precision": 0.9792694965449161,
+        "recall": 0.9821782178217822,
+        "f1": 0.9807217004448838,
+        "support": 1010
+      },
+      "4": {
+        "precision": 0.982635342185904,
+        "recall": 0.9796334012219959,
+        "f1": 0.9811320754716981,
+        "support": 982
+      },
+      "5": {
+        "precision": 0.9908675799086758,
+        "recall": 0.9730941704035875,
+        "f1": 0.9819004524886877,
+        "support": 892
+      },
+      "6": {
+        "precision": 0.9854318418314256,
+        "recall": 0.988517745302714,
+        "f1": 0.9869723814486712,
+        "support": 958
+      },
+      "7": {
+        "precision": 0.9796511627906976,
+        "recall": 0.9834630350194552,
+        "f1": 0.9815533980582525,
+        "support": 1028
+      },
+      "8": {
+        "precision": 0.9825819672131147,
+        "recall": 0.9845995893223819,
+        "f1": 0.9835897435897436,
+        "support": 974
+      },
+      "9": {
+        "precision": 0.9763079960513327,
+        "recall": 0.9801783944499505,
+        "f1": 0.9782393669634025,
+        "support": 1009
+      }
+    },
+    "macro_avg": {
+      "precision": 0.984183405956079,
+      "recall": 0.9839928545953708,
+      "f1-score": 0.9840781446011393,
+      "support": 10000.0
+    },
+    "weighted_avg": {
+      "precision": 0.9842179530201285,
+      "recall": 0.9842,
+      "f1-score": 0.9841998516285767,
+      "support": 10000.0
+    },
+    "confusion_matrix": [
+      [
+        971,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        0
+      ],
+      [
+        0,
+        1127,
+        4,
+        0,
+        0,
+        0,
+        1,
+        1,
+        2,
+        0
+      ],
+      [
+        3,
+        1,
+        1016,
+        0,
+        1,
+        0,
+        1,
+        5,
+        5,
+        0
+      ],
+      [
+        0,
+        0,
+        4,
+        992,
+        0,
+        3,
+        0,
+        6,
+        2,
+        3
+      ],
+      [
+        0,
+        0,
+        2,
+        0,
+        962,
+        0,
+        4,
+        1,
+        1,
+        12
+      ],
+      [
+        2,
+        0,
+        0,
+        9,
+        2,
+        868,
+        7,
+        1,
+        1,
+        2
+      ],
+      [
+        2,
+        2,
+        0,
+        0,
+        3,
+        2,
+        947,
+        0,
+        2,
+        0
+      ],
+      [
+        2,
+        0,
+        6,
+        2,
+        1,
+        0,
+        0,
+        1011,
+        2,
+        4
+      ],
+      [
+        2,
+        0,
+        1,
+        4,
+        1,
+        0,
+        0,
+        4,
+        959,
+        3
+      ],
+      [
+        1,
+        2,
+        1,
+        5,
+        8,
+        2,
+        0,
+        1,
+        0,
+        989
+      ]
+    ],
+    "backprop_demo": {
+      "batch_size": 128,
+      "learning_rate": 0.001,
+      "loss_before": 2.3277435302734375,
+      "loss_training_mode": 3.362143039703369,
+      "loss_after": 2.2088680267333984,
+      "loss_change": -0.11887550354003906,
+      "grad_norms": [
+        {
+          "layer": "hidden_1",
+          "weight": "kernel",
+          "shape": "784x512",
+          "grad_l2_norm": 6.853236675262451
+        },
+        {
+          "layer": "hidden_1",
+          "weight": "bias",
+          "shape": "512",
+          "grad_l2_norm": 0.4680526554584503
+        },
+        {
+          "layer": "hidden_2",
+          "weight": "kernel",
+          "shape": "512x256",
+          "grad_l2_norm": 3.929170608520508
+        },
+        {
+          "layer": "hidden_2",
+          "weight": "bias",
+          "shape": "256",
+          "grad_l2_norm": 0.07185757905244827
+        },
+        {
+          "layer": "hidden_3",
+          "weight": "kernel",
+          "shape": "256x128",
+          "grad_l2_norm": 2.3573923110961914
+        },
+        {
+          "layer": "hidden_3",
+          "weight": "bias",
+          "shape": "128",
+          "grad_l2_norm": 0.19445641338825226
+        },
+        {
+          "layer": "output",
+          "weight": "kernel",
+          "shape": "128x10",
+          "grad_l2_norm": 1.8365932703018188
+        },
+        {
+          "layer": "output",
+          "weight": "bias",
+          "shape": "10",
+          "grad_l2_norm": 0.22600823640823364
+        }
+      ]
+    },
+    "notebook_runtime_seconds": 66.5562556660152
+  }
+}
