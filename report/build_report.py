@@ -467,6 +467,25 @@ def dataset_section(m):
     return out
 
 
+SAMPLES_DIR = Path(__file__).resolve().parent / "samples"
+
+
+def sample_section(m):
+    """Sample dataset rows (or images) written by report/make_samples.py."""
+    p = SAMPLES_DIR / f"exp{m.get('experiment')}.json"
+    if not p.exists():
+        print(f"  warning: missing sample file {p}", file=sys.stderr)
+        return []
+    with open(p) as f:
+        s = json.load(f)
+    head = [Paragraph("Sample dataset", H3), P(s["intro"])]
+    if s.get("image"):
+        blk = image_block(SAMPLES_DIR / s["image"], s.get("caption", ""))
+        return [KeepTogether(head + blk._content)]
+    t = table([s["columns"]] + s["rows"], s["fracs"], font=7.5)
+    return [KeepTogether(head + [t, Spacer(1, 4)])]
+
+
 def model_section(m):
     md = m.get("model") or {}
     out = [Paragraph("Model architecture", H2)]
@@ -1023,6 +1042,7 @@ def experiment_story(root, exp_dir, m):
     story = [Paragraph(prose(f"Experiment {n}: {m.get('title', exp_dir.name)}"), H1),
              Paragraph("Aim", H2), P(m.get("aim", ""))]
     story += dataset_section(m)
+    story += sample_section(m)
     story += model_section(m)
     story += hyper_section(m)
     story += code_section(root, exp_dir, m)

@@ -1,0 +1,47 @@
+{
+ "intro": "Five messages from the SMSSpamCollection file: the first three ham and the first two spam messages in file order. The model input is the message text and the target y is 1 for spam and 0 for ham.",
+ "columns": [
+  "Row",
+  "Message text",
+  "Label",
+  "y"
+ ],
+ "fracs": [
+  0.5,
+  7,
+  0.8,
+  0.4
+ ],
+ "rows": [
+  [
+   "0",
+   "Go until jurong point, crazy.. Available only in bugis n great world la e buffet... Cine there got amore wat...",
+   "ham",
+   "0"
+  ],
+  [
+   "1",
+   "Ok lar... Joking wif u oni...",
+   "ham",
+   "0"
+  ],
+  [
+   "3",
+   "U dun say so early hor... U c already then say...",
+   "ham",
+   "0"
+  ],
+  [
+   "5",
+   "FreeMsg Hey there darling it's been 3 week's now and no word back! I'd like some fun you up for it still? Tb ok! XxX std chgs to send, £1.50 to rcv",
+   "spam",
+   "1"
+  ],
+  [
+   "8",
+   "WINNER!! As a valued network customer you have been selected to receivea £900 prize reward! To claim call 09061701461. Claim code KL341. Valid 12 hours only.",
+   "spam",
+   "1"
+  ]
+ ]
+}

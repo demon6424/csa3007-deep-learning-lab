@@ -1,0 +1,5 @@
+{
+ "image": "exp1_mnist_samples.png",
+ "intro": "The first training image of each digit 0 to 9 from mnist.npz. Each image is 28 x 28 grayscale pixels with values 0 to 255. The title shows the label and the row number in the 60,000 image training set.",
+ "caption": "Sample dataset: one 28 x 28 MNIST training image per digit, with its label"
+}

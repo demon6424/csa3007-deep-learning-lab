@@ -1,0 +1,82 @@
+{
+ "intro": "The first five rows of the Wisconsin Breast Cancer data. The table shows 6 of the 30 input features. The label is 0 for malignant and 1 for benign. All five of these rows are malignant cases.",
+ "columns": [
+  "Row",
+  "Mean radius",
+  "Mean texture",
+  "Mean perimeter",
+  "Mean area",
+  "Mean smoothness",
+  "Mean concave points",
+  "Label",
+  "Class"
+ ],
+ "fracs": [
+  0.5,
+  1,
+  1,
+  1.1,
+  0.9,
+  1.2,
+  1.2,
+  0.6,
+  1
+ ],
+ "rows": [
+  [
+   "0",
+   "17.99",
+   "10.38",
+   "122.80",
+   "1001.0",
+   "0.1184",
+   "0.1471",
+   "0",
+   "malignant"
+  ],
+  [
+   "1",
+   "20.57",
+   "17.77",
+   "132.90",
+   "1326.0",
+   "0.0847",
+   "0.0702",
+   "0",
+   "malignant"
+  ],
+  [
+   "2",
+   "19.69",
+   "21.25",
+   "130.00",
+   "1203.0",
+   "0.1096",
+   "0.1279",
+   "0",
+   "malignant"
+  ],
+  [
+   "3",
+   "11.42",
+   "20.38",
+   "77.58",
+   "386.1",
+   "0.1425",
+   "0.1052",
+   "0",
+   "malignant"
+  ],
+  [
+   "4",
+   "20.29",
+   "14.34",
+   "135.10",
+   "1297.0",
+   "0.1003",
+   "0.1043",
+   "0",
+   "malignant"
+  ]
+ ]
+}

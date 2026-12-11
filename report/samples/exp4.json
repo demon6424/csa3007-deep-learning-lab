@@ -1,0 +1,77 @@
+{
+ "intro": "Six rows of the Iris data, two for each species (rows 0 and 1, 50 and 51, 100 and 101). The four measurements are in centimetres. The target is the species, coded 0, 1 and 2.",
+ "columns": [
+  "Row",
+  "Sepal length",
+  "Sepal width",
+  "Petal length",
+  "Petal width",
+  "Species",
+  "Label"
+ ],
+ "fracs": [
+  0.5,
+  1,
+  1,
+  1,
+  1,
+  1.2,
+  0.6
+ ],
+ "rows": [
+  [
+   "0",
+   "5.1",
+   "3.5",
+   "1.4",
+   "0.2",
+   "setosa",
+   "0"
+  ],
+  [
+   "1",
+   "4.9",
+   "3.0",
+   "1.4",
+   "0.2",
+   "setosa",
+   "0"
+  ],
+  [
+   "50",
+   "7.0",
+   "3.2",
+   "4.7",
+   "1.4",
+   "versicolor",
+   "1"
+  ],
+  [
+   "51",
+   "6.4",
+   "3.2",
+   "4.5",
+   "1.5",
+   "versicolor",
+   "1"
+  ],
+  [
+   "100",
+   "6.3",
+   "3.3",
+   "6.0",
+   "2.5",
+   "virginica",
+   "2"
+  ],
+  [
+   "101",
+   "5.8",
+   "2.7",
+   "5.1",
+   "1.9",
+   "virginica",
+   "2"
+  ]
+ ]
+}
